@@ -9,7 +9,7 @@ A fully-async Rust 2024 client for [Plex Media
 Server](https://www.plex.tv/) and the `plex.tv` cloud, born from
 a very long evening of "what if I just kept pressing accept on
 the next milestone."
-Source builds require Rust 1.100.0 or later. Tagged sources are available on
+Source builds require Rust 1.100.1 or later. Tagged sources are available on
 [GitHub Releases](https://github.com/delfianto/plex-rs/releases).
 
 ```toml
