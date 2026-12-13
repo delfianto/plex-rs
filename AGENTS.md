@@ -144,19 +144,26 @@ API you have not started — fewer placeholders, easier review.
 
 ## 4. Toolchain
 
-Pin via `rust-toolchain.toml`:
+Use the stable Rust version pinned in `rust-toolchain.toml` and the 2024
+edition specified by `Cargo.toml`. This workspace builds a library. Run Cargo
+directly from its root.
 
-```toml
-[toolchain]
-channel = "stable"
-components = ["rustfmt", "clippy"]
-profile = "minimal"
-```
+- Use `cargo check --lib` for quick feedback and `cargo test --lib` for unit tests.
+- Use `cargo build --lib --profile fast` for an incremental optimized build
+  without LTO. This creates separate artifacts in `target/fast/`.
+- Use `cargo build --lib --release` for release validation. Keep the full
+  all-features checks in section 15.
 
-- **Edition:** `2024` (Rust 1.85+). MSRV is whatever the current stable
-  pinned in `rust-toolchain.toml` is — do not promise older MSRV.
-- **rustfmt:** default config, no custom `rustfmt.toml`. Keep formatting
-  decisions out of code review.
+Keep CPU and linker flags in Cargo configuration. Switching `RUSTFLAGS`
+between commands can force a rebuild. For slow builds, start with
+`cargo build --timings` and check `sccache --show-stats` when available.
+
+In the shared checkout, local dev and test builds use incremental compilation.
+The 20 GiB limit applies only to `sccache`. Weekly cleanup removes
+incremental state after 7 days without writes and other intermediates after
+30 days. Avoid routine `cargo clean` calls so the next build can reuse work.
+
+- **rustfmt:** follow the repository's `rustfmt.toml` and run `cargo fmt --all -- --check`.
 - **clippy:** crate-level lints in `lib.rs`:
   ```rust
   #![deny(
